@@ -74,6 +74,14 @@ dd{margin:4px 0 0}
 .note{color:var(--muted);margin:0 0 24px;max-width:42em}
 footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
+/* Lightbox: click a document card to view the full image */
+.doc{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(10,20,32,.92);display:flex;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(96vw,1100px);max-height:88vh;width:auto;height:auto;background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.45);cursor:default}
+.lb-close{position:absolute;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
+.lb-close:hover{background:rgba(255,255,255,.32)}
+
 @media (max-width:760px){
   .hero{padding:36px 0 48px}
   .hero .wrap{grid-template-columns:1fr;gap:44px}
@@ -125,7 +133,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
     <h2>About</h2>
     <div>
       <p>I am a high-achieving secondary school graduate and ICT diploma holder. I combine practical full-stack software development, cybersecurity fundamentals and digital marketing to build technology that helps institutions and communities grow.</p>
-      <p>My goal is to study Computer Engineering or Cybersecurity at university and bring those skills back to Somaliland. My secondary and diploma studies were taught in English, and I have an official Medium of Instruction (MOI) letter to confirm it.</p>
+      <p>My goal is to study Computer Engineering, Cybersecurity, at university and bring those skills back to Somalia. My secondary and diploma studies were taught in English, and I have an official Medium of Instruction (MOI) letter to confirm it.</p>
     </div>
   </div>
 </section>
@@ -167,7 +175,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
       <div class="cert">
         <h3>English Medium of Instruction (MOI) Letter</h3>
         <div class="when">Official institutional verification</div>
-        <p>Noradin Boys’ Secondary School confirms that all subjects are taught and assessed in English. <a href="docs/noradin-moi-letter.jpg" target="_blank" rel="noopener">View the letter</a></p>
+        <p>Noradin Boys’ Secondary School confirms that all subjects are taught and assessed in English. <a href="moi.png" class="view-img">View the letter</a></p>
       </div>
     </div>
   </div>
@@ -178,15 +186,17 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
     <h2>Documents</h2>
     <p class="note">Scans of my certificates and transcripts. Select any card to open the full image.</p>
     <div class="docs">
-      <a class="doc" href="docs/quran-certificate.jpg" target="_blank" rel="noopener"><img src="quran.png" loading="lazy" alt="Quran memorization certificate"><span><b>Quran Memorization (15 parts)</b>Final exam 91% · 20 Apr 2023</span></a>
-      <a class="doc" href="docs/secondary-certificate.jpg" target="_blank" rel="noopener"><img src="secondry certificaye.png" loading="lazy" alt="Secondary Education Certificate, Federal Republic of Somalia"><span><b>Secondary Education Certificate</b>Ministry of Education, Federal Republic of Somalia · 1 Oct 2026</span></a>
-      <a class="doc" href="docs/noradin-moi-letter.jpg" target="_blank" rel="noopener"><img src="moi.png" loading="lazy" alt="Confirmation letter from Noradin Boys’ Secondary School"><span><b>Confirmation and MOI letter</b>Noradin Boys’ Secondary School · 23 Sep 2026</span></a>
-      <a class="doc" href="docs/ict-diploma.jpg" target="_blank" rel="noopener"><img src="ict.png" loading="lazy" alt="Diploma in ICT from Tanaad Computer Science College"><span><b>Diploma in ICT</b>Tanaad Computer Science College · 1 Jan 2024</span></a>
-      <a class="doc" href="docs/diploma-transcript.jpg" target="_blank" rel="noopener"><img src="ict transcript.png" loading="lazy" alt="Academic transcript from Tanaad Computer Science College"><span><b>Diploma transcript</b>Tanaad Computer Science College · GPA 3.68</span></a>
-      <a class="doc" href="docs/cisco-cybersecurity.jpg" target="_blank" rel="noopener"><img src="cisco.png" loading="lazy" alt="Cisco Introduction to Cybersecurity certificate"><span><b>Introduction to Cybersecurity</b>Cisco Networking Academy · 29 Sep 2026</span></a>
-      <a class="doc" href="docs/ogf-sahan-training.jpg" target="_blank" rel="noopener"><img src="ogf.png" loading="lazy" alt="OGF University pre-university training certificate"><span><b>Pre-University Training</b>OGF University and SAHAN Network · 25 to 30 Jul 2026</span></a>
-      <a class="doc" href="docs/time-management.jpg" target="_blank" rel="noopener"><img src="time.png" loading="lazy" alt="Tayo Development Center time management certificate"><span><b>Time Management</b>Tayo Development Center · 3 Jan 2025</span></a>
-      <a class="doc" href="docs/nursing-skills.jpg" target="_blank" rel="noopener"><img src="central.png" loading="lazy" alt="Central College fundamental nursing skills certificate"><span><b>Fundamental Nursing Skills</b>Central College · Passed</span></a>
+      <a class="doc" href="quran.png"><img src="quran.png" loading="lazy" alt="Quran memorization certificate"><span><b>Quran Memorization (15 parts)</b>Final exam 91% · 20 Apr 2023</span></a>
+      <a class="doc" href="ma'had.png"><img src="ma'had.png" loading="lazy" alt="Quran memorization certificate"><span><b>Islamic sharia studies</b>Final exam 84% · 16 sep 2025</span></a>
+      <a class="doc" href="secondry certificaye.png"><img src="secondry certificaye.png" loading="lazy" alt="Secondary Education Certificate, Federal Republic of Somalia"><span><b>Secondary Education Certificate</b>Ministry of Education, Federal Republic of Somalia · 1 Oct 2026</span></a>
+      <a class="doc" href="moi.png"><img src="moi.png" loading="lazy" alt="Confirmation letter from Noradin Boys’ Secondary School"><span><b>Confirmation and MOI letter</b>Noradin Boys’ Secondary School · 23 Sep 2026</span></a>
+      <a class="doc" href="ict.png"><img src="ict.png" loading="lazy" alt="Diploma in ICT from Tanaad Computer Science College"><span><b>Diploma in ICT</b>Tanaad Computer Science College · 1 Jan 2024</span></a>
+      <a class="doc" href="ict transcript.png"><img src="ict transcript.png" loading="lazy" alt="Academic transcript from Tanaad Computer Science College"><span><b>Diploma transcript</b>Tanaad Computer Science College · GPA 3.68</span></a>
+      <a class="doc" href="cisco.png"><img src="cisco.png" loading="lazy" alt="Cisco Introduction to Cybersecurity certificate"><span><b>Introduction to Cybersecurity</b>Cisco Networking Academy · 29 Sep 2026</span></a>
+      <a class="doc" href="ogf.png"><img src="ogf.png" loading="lazy" alt="OGF University pre-university training certificate"><span><b>Pre-University Training</b>OGF University and SAHAN Network · 25 to 30 Jul 2026</span></a>
+      <a class="doc" href="time.png"><img src="time.png" loading="lazy" alt="Tayo Development Center time management certificate"><span><b>Time Management</b>Tayo Development Center · 3 Jan 2025</span></a>
+      <a class="doc" href="central.png"><img src="central.png" loading="lazy" alt="Central College fundamental nursing skills certificate"><span><b>Fundamental Nursing Skills</b>Central College · Passed</span></a>
+        <a class="doc" href="into.png"><img src="into.png" loading="lazy" alt="IBM AND OFFERED THROUGH COUSERA"><span><b>introduction to software eng</b>Central College · Passed</span></a>
     </div>
   </div>
 </section>
@@ -227,7 +237,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
       <dt>AI and digital production</dt>
       <dd>Generative AI workflows (prompt engineering, video and visual creation), Microsoft Excel, Google Sheets</dd>
       <dt>Languages</dt>
-      <dd>Somali (native), English (fluent, academic medium of instruction), Arabic</dd>
+      <dd>Somali (native), English (fluent), Arabic (fluent) </dd>
       <dt>Outside work</dt>
       <dd>Active football player in Hargeisa, committed to teamwork and discipline.</dd>
     </dl>
@@ -248,6 +258,49 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
 <footer>
   <div class="wrap">© 2026 Hamse Ismail Nur</div>
 </footer>
+
+<!-- Lightbox viewer for certificates and documents -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Document viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close viewer">&times;</button>
+  <img id="lbImg" src="" alt="">
+</div>
+<script>
+(function () {
+  var lb = document.getElementById('lightbox'),
+      img = document.getElementById('lbImg'),
+      closeBtn = document.getElementById('lbClose');
+
+  function open(src, alt) {
+    if (!src) return;
+    img.src = src;
+    img.alt = alt || '';
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function close() {
+    lb.hidden = true;
+    img.src = '';
+    document.body.style.overflow = '';
+  }
+
+  // Certificate cards and inline "view" links open the full image
+  document.querySelectorAll('a.doc, a.view-img').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var thumb = a.querySelector('img');
+      open(a.getAttribute('href'), thumb ? thumb.getAttribute('alt') : '');
+    });
+  });
+
+  // Close by clicking the dark backdrop, the × button, or pressing Escape
+  lb.addEventListener('click', function (e) { if (e.target !== img) close(); });
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lb.hidden) close();
+  });
+})();
+</script>
 
 </body>
 </html>
